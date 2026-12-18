@@ -149,9 +149,9 @@ section{position:relative}
 .early-form label span{color:var(--curb)}
 .early-form legend span{color:var(--curb)}
 .early-form legend{margin-bottom:6px}
-.early-form input[type=text],.early-form input[type=email]{font:inherit;font-size:16px;color:#fff;background:var(--asphalt);border:2px solid var(--lane);border-radius:12px;padding:12px 14px;width:100%;transition:border-color .15s}
+.early-form input[type=text],.early-form input[type=email],.early-form input[type=tel]{font:inherit;font-size:16px;color:#fff;background:var(--asphalt);border:2px solid var(--lane);border-radius:12px;padding:12px 14px;width:100%;transition:border-color .15s}
 .early-form input::placeholder{color:var(--mist);opacity:.8}
-.early-form input[type=text]:hover,.early-form input[type=email]:hover{border-color:#2C4366}
+.early-form input[type=text]:hover,.early-form input[type=email]:hover,.early-form input[type=tel]:hover{border-color:#2C4366}
 .early-form input:focus-visible{outline:none;border-color:var(--curb);box-shadow:0 0 0 3px rgba(253,191,39,.25)}
 .early-form input:-webkit-autofill{-webkit-text-fill-color:#fff;-webkit-box-shadow:0 0 0 40px var(--asphalt) inset;caret-color:#fff}
 .early-form .choice{display:inline-flex;align-items:center;gap:8px;font-weight:500;margin-right:22px;cursor:pointer;color:#fff}
