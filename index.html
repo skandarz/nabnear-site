@@ -97,6 +97,7 @@
 <form class="early-form" id="early-form" action="https://docs.google.com/forms/d/e/1FAIpQLSd926Bk09BWd0J9kRBh31HoPNeeavduIPlTWLvk7L2ZXB-b-g/formResponse" method="POST" target="_blank">
 <div class="field"><label for="ea-name">Name</label><input id="ea-name" name="entry.1895902981" type="text" autocomplete="name"></div>
 <div class="field"><label for="ea-email">Email <span aria-hidden="true">*</span></label><input id="ea-email" name="entry.986649059" type="email" autocomplete="email" required></div>
+<div class="field"><label for="ea-mobile">Mobile number (optional)</label><input id="ea-mobile" name="entry.98805277" type="tel" autocomplete="tel" inputmode="tel" placeholder="So we can text you your invite link"></div>
 <div class="field"><label for="ea-hood">Neighborhood</label><input id="ea-hood" name="entry.587116956" type="text" placeholder="e.g. Rittenhouse, Fishtown"></div>
 <fieldset class="field"><legend>Your phone <span aria-hidden="true">*</span></legend>
 <label class="choice"><input type="radio" name="entry.204317262" value="iPhone" required> iPhone</label>
@@ -105,7 +106,7 @@
 <div class="hp" aria-hidden="true"><label for="ea-web">Leave this empty</label><input id="ea-web" type="text" tabindex="-1" autocomplete="off"></div>
 <label class="agree" for="ea-agree"><input id="ea-agree" type="checkbox" name="entry.1327439314" value="I agree" required><span>I&rsquo;m 18 or older and agree to the <a href="/beta-terms/" target="_blank" rel="noopener">NabNear Beta Tester Terms</a>, the <a href="/terms/" target="_blank" rel="noopener">Terms of Use</a> and the <a href="/privacy/" target="_blank" rel="noopener">Privacy Policy</a>. I&rsquo;ll keep the beta confidential and only use the app when safely parked, never while driving. <span aria-hidden="true">*</span></span></label>
 <button class="btn btn-curb" type="submit">Request early access</button>
-<p class="ea-fine">We use your email only to invite you to the beta. No spam, and you can ask us to delete it anytime.</p>
+<p class="ea-fine">We use your email and number only to invite you to the beta. No spam, and you can ask us to delete it anytime.</p>
 <p class="ea-status" id="ea-status" role="status" hidden></p>
 </form>
 </div></section>
@@ -119,7 +120,8 @@ var saved=null;try{saved=localStorage.getItem(KEY)}catch(e){}
 if(saved){done(['Nabbed! You’re already on the list.','We’ll email '+saved.replace(/[<>&"]/g,'')+' when NabNear pulls into your neighborhood.']);return;}
 f.addEventListener('submit',function(e){e.preventDefault();if(document.getElementById('ea-web').value)return;if(ag&&!ag.checked){sync();ag.focus();return;}
 var b=f.querySelector('button'),em=document.getElementById('ea-email').value.trim();b.disabled=true;b.textContent='Sending…';
-fetch(f.action,{method:'POST',mode:'no-cors',body:new FormData(f)}).then(function(){
+var fd=new FormData(f);fd.append('entry.2036516172','nn-7319');
+fetch(f.action,{method:'POST',mode:'no-cors',body:fd}).then(function(){
 try{localStorage.setItem(KEY,em)}catch(e){}
 done(['Nabbed! You’re on your way to your next spot.','We’ll email you when NabNear pulls into your neighborhood.']);
 }).catch(function(){sync();b.textContent='Request early access';var s=document.getElementById('ea-status');s.hidden=false;s.textContent='That didn’t go through. Check your connection and try again, or email hi@nabnear.com.';});
